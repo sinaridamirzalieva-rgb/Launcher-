@@ -7,6 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: unzip -o TS10Launcher.zip
+      - name: Fix MediaController import
+        run: |
+          sed -i 's/\bMediaController\b/android.media.session.MediaController/g' app/src/main/java/ru/ts10/launcher/MainActivity.java
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
