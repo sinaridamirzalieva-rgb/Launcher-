@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK v2
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -6,10 +6,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o TS10Launcher.zip
-      - name: Fix MediaController import
+        run: unzip -o TS10Launcher_v2.zip
+      - name: Fix MediaController import if needed
         run: |
-          sed -i 's/\bMediaController\b/android.media.session.MediaController/g' app/src/main/java/ru/ts10/launcher/MainActivity.java
+          sed -i 's/\bMediaController\b/android.media.session.MediaController/g' app/src/main/java/ru/ts10/launcher/MainActivity.java || true
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -21,5 +21,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TS10Launcher-APK
+          name: TS10Launcher-v2-APK
           path: app/build/outputs/apk/debug/*.apk
